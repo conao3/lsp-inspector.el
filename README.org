@@ -1,47 +1,26 @@
 #+author: Naoya Yamashita
 #+date: 2020-03-20
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="lsp-inspector.el: Planned inspector of lsp-mode messages for Emacs, with only a stub so far" width="880"></p>
-#+html: <p align="center"><strong>Planned inspector of lsp-mode messages for Emacs, with only a stub so far</strong></p>
-#+html: <p align="center"><a href="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml"><img src="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://elispore.conao3.com/?q=repo:conao3/lsp-inspector.el"><img src="https://img.shields.io/static/v1?label=elispore&message=lsp-inspector.el&color=c96442" alt="Elispore"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/lsp-inspector.el" alt="License"></a> <a href="lsp-inspector.el"><img src="https://img.shields.io/badge/Emacs-26.1%2B-7F5AB6" alt="Emacs 26.1+"></a> <a href="https://github.com/conao3/lsp-inspector.el/stargazers"><img src="https://img.shields.io/github/stars/conao3/lsp-inspector.el?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><strong>Inspect LSP traffic in Emacs with vowls</strong></p>
+#+html: <p align="center"><a href="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml"><img src="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://elispore.conao3.com/?q=repo:conao3/lsp-inspector.el"><img src="https://img.shields.io/static/v1?label=elispore&message=lsp-inspector.el&color=c96442" alt="Elispore"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/lsp-inspector.el" alt="License"></a> <a href="https://github.com/conao3/lsp-inspector.el/stargazers"><img src="https://img.shields.io/github/stars/conao3/lsp-inspector.el?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
 #+html: <h1>lsp-inspector.el</h1>
 
 * Overview
 
-lsp-inspector.el provides an inspector for Language Server Protocol (LSP) messaging within Emacs. It serves as an Emacs-native implementation inspired by Microsoft's [[https://github.com/Microsoft/language-server-protocol-inspector][Language Server Protocol Inspector]], allowing you to monitor and debug communication between lsp-mode and language servers.
-
-* Requirements
-
-- Emacs 26.1 or later
-
-* Installation
-
-** Using leaf (recommended)
-
-#+begin_src emacs-lisp
-(leaf lsp-inspector :ensure t)
-#+end_src
-
-** Using use-package
-
-#+begin_src emacs-lisp
-(use-package lsp-inspector
-  :ensure t)
-#+end_src
-
-** Manual Installation
-
-Clone this repository and add it to your load-path:
-
-#+begin_src emacs-lisp
-(add-to-list 'load-path "/path/to/lsp-inspector.el")
-(require 'lsp-inspector)
-#+end_src
+The LSP message inspector is implemented in [[https://github.com/conao3/vowls.el][vowls]], an Emacs LSP client.
+It shows the traffic between vowls and its language servers and is inspired by
+Microsoft's [[https://github.com/microsoft/language-server-protocol-inspector][Language Server Protocol Inspector]].
 
 * Usage
 
-After installation, lsp-inspector integrates with lsp-mode to provide inspection capabilities for LSP messages exchanged between Emacs and your language servers.
+[[https://github.com/conao3/vowls.el#install][Install vowls]] and connect a language server with =M-x vowls-ensure=.
+Run =M-x vowls-inspector-record-mode= to start capturing traffic, then
+run =M-x vowls-inspector= to open the inspector.  Press =RET= to expand or
+collapse a message's JSON, =s= to filter the list, and =g= to refresh it.
+Run =M-x vowls-inspector-record-mode= again to stop recording.
+
+See [[https://github.com/conao3/vowls.el#inspect-lsp-traffic][the vowls inspector documentation]] for the full controls.
 
 * Contributing
 
