@@ -8,17 +8,25 @@
 
 * Overview
 
-The LSP message inspector is implemented in [[https://github.com/conao3/vowls.el][vowls]], an Emacs LSP client.
-It shows the traffic between vowls and its language servers and is inspired by
+This package provides commands for the LSP message inspector in
+[[https://github.com/conao3/vowls.el][vowls]], an Emacs LSP client.
+The inspector shows the traffic between vowls and its language servers and
+is inspired by
 Microsoft's [[https://github.com/microsoft/language-server-protocol-inspector][Language Server Protocol Inspector]].
 
 * Usage
 
 [[https://github.com/conao3/vowls.el#install][Install vowls]] and connect a language server with =M-x vowls-ensure=.
-Run =M-x vowls-inspector-record-mode= to start capturing traffic, then
-run =M-x vowls-inspector= to open the inspector.  Press =RET= to expand or
-collapse a message's JSON, =s= to filter the list, and =g= to refresh it.
-Run =M-x vowls-inspector-record-mode= again to stop recording.
+Install =lsp-inspector.el= with =M-x package-install-file=, or load it
+from a checkout with =M-x load-file=.
+
+- Run =M-x lsp-inspector-record-mode= to start or stop capturing traffic.
+- Run =M-x lsp-inspector= to open the inspector.  Press =RET= to expand or
+  collapse a message's JSON, =s= to filter the list, and =g= to refresh it.
+
+These commands use the same inspector and recording state as
+=M-x vowls-inspector= and =M-x vowls-inspector-record-mode=.  Vowls is
+loaded on demand if its commands aren't already available.
 
 See [[https://github.com/conao3/vowls.el#inspect-lsp-traffic][the vowls inspector documentation]] for the full controls.
 
@@ -28,22 +36,19 @@ Contributions are welcome. Please feel free to submit issues and pull requests.
 
 ** Development Setup
 
-Install [[https://github.com/cask/cask][Cask]] for dependency management:
-
-#+begin_src shell
-# macOS
-brew install cask
-
-# Manual installation
-git clone https://github.com/cask/cask ~/.cask
-export PATH="$HOME/.cask/bin:$PATH"
-#+end_src
+Use GNU Make and Emacs 26.1 or later.  Building and testing this package
+does not require vowls, Cask, or a package archive.
 
 ** Running Tests
 
 #+begin_src shell
 make test
 #+end_src
+
+This byte-compiles the package and runs ERT tests against synthetic
+vowls commands.  No language server or network connection is needed.
+Run =make clean= before switching Emacs versions, then use
+=make EMACS=/path/to/emacs test= to select the executable.
 
 * License
 

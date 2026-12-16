@@ -1,4 +1,4 @@
-;;; lsp-inspector.el --- Inspector LSP of messaging for lsp-mode  -*- lexical-binding: t; -*-
+;;; lsp-inspector.el --- Open the vowls LSP inspector  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2020  Naoya Yamashita
 
@@ -23,19 +23,49 @@
 
 ;;; Commentary:
 
-;; Inspector of LSP messaging for lsp-mode.
-
-;; Emacs version of Language Server Protocol Inspector.
-;;   https://github.com/Microsoft/language-server-protocol-inspector
+;; Provide convenient entry points to the LSP traffic inspector in vowls.
+;; Vowls is loaded on demand; this package does not record traffic on its own.
 
 
 ;;; Code:
 
 (defgroup lsp-inspector nil
-  "Inspector of LSP messaging for lsp-mode."
+  "Entry points to the vowls LSP traffic inspector."
   :prefix "lsp-inspector-"
   :group 'tools
-  :link '(url-link :tag "Github" "https://github.com/conao3/lsp-inspector.el"))
+  :link '(url-link :tag "GitHub" "https://github.com/conao3/lsp-inspector.el"))
+
+(defun lsp-inspector--vowls-command (command)
+  "Return COMMAND after loading the optional vowls inspector if needed."
+  (unless (commandp command)
+    (require 'vowls nil t)
+    (unless (commandp command)
+      (require 'vowls-inspector nil t)))
+  (unless (commandp command)
+    (user-error "Install or update vowls to use %s" command))
+  command)
+
+;;;###autoload
+(defun lsp-inspector ()
+  "Open the vowls LSP traffic inspector."
+  (interactive)
+  (let ((command (lsp-inspector--vowls-command 'vowls-inspector)))
+    (if (called-interactively-p 'any)
+        (call-interactively command)
+      (funcall command))))
+
+;;;###autoload
+(defun lsp-inspector-record-mode (&optional arg)
+  "Toggle recording of vowls LSP traffic.
+Interactively, with a prefix ARG, enable recording if ARG is positive
+and disable it otherwise.  In Lisp, ARG is passed through to
+`vowls-inspector-record-mode' unchanged."
+  (interactive)
+  (let ((command (lsp-inspector--vowls-command
+                  'vowls-inspector-record-mode)))
+    (if (called-interactively-p 'any)
+        (call-interactively command)
+      (funcall command arg))))
 
 (provide 'lsp-inspector)
 
