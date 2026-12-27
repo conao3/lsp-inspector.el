@@ -1,59 +1,43 @@
-#+author: Naoya Yamashita
+#+author: conao3
 #+date: 2020-03-20
 
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="lsp-inspector.el: Inspect LSP traffic in Emacs with vowls" width="880"></p>
+
 #+html: <p align="center"><strong>Inspect LSP traffic in Emacs with vowls</strong></p>
+
 #+html: <p align="center"><a href="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml"><img src="https://github.com/conao3/lsp-inspector.el/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://elispore.conao3.com/?q=repo:conao3/lsp-inspector.el"><img src="https://img.shields.io/static/v1?label=elispore&message=lsp-inspector.el&color=c96442" alt="Elispore"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/lsp-inspector.el" alt="License"></a> <a href="https://github.com/conao3/lsp-inspector.el/stargazers"><img src="https://img.shields.io/github/stars/conao3/lsp-inspector.el?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+
+#+html: <p align="center"><a href="#quick-start">Quick Start</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
 #+html: <h1>lsp-inspector.el</h1>
 
-* Overview
+When debugging language server interactions in Emacs, jumping straight to traffic inspection should require minimal ceremony. =lsp-inspector.el= provides thin, lazy-loaded entry points (=lsp-inspector= and =lsp-inspector-record-mode=) that delegate directly to the LSP traffic inspector in =vowls.el= on Emacs 26.1+.
 
-This package provides commands for the LSP message inspector in
-[[https://github.com/conao3/vowls.el][vowls]], an Emacs LSP client.
-The inspector shows the traffic between vowls and its language servers and
-is inspired by
-Microsoft's [[https://github.com/microsoft/language-server-protocol-inspector][Language Server Protocol Inspector]].
+* Quick Start
+
+Requires Emacs 26.1+ and =vowls= installed and connected via =M-x vowls-ensure=.
+
+Install from a local checkout with =M-x package-install-file= (selecting =lsp-inspector.el=), or load it directly:
+
+#+begin_src emacs-lisp
+(load-file "/path/to/lsp-inspector.el/lsp-inspector.el")
+#+end_src
 
 * Usage
 
-[[https://github.com/conao3/vowls.el#install][Install vowls]] and connect a language server with =M-x vowls-ensure=.
-Install =lsp-inspector.el= with =M-x package-install-file=, or load it
-from a checkout with =M-x load-file=.
+- =M-x lsp-inspector=: Opens the traffic inspector by delegating to =vowls-inspector=.
+- =M-x lsp-inspector-record-mode=: Toggles traffic recording by delegating to =vowls-inspector-record-mode=, passing through any optional prefix argument.
 
-- Run =M-x lsp-inspector-record-mode= to start or stop capturing traffic.
-- Run =M-x lsp-inspector= to open the inspector.  Press =RET= to expand or
-  collapse a message's JSON, =s= to filter the list, and =g= to refresh it.
+Both commands preserve interactive call behavior and the current buffer. If =vowls= or =vowls-inspector= is not yet loaded, =lsp-inspector.el= attempts to require them and signals an error (=Install or update vowls to use ...=) if they remain unavailable. This package delegates all recording and UI behavior to =vowls.el=.
 
-These commands use the same inspector and recording state as
-=M-x vowls-inspector= and =M-x vowls-inspector-record-mode=.  Vowls is
-loaded on demand if its commands aren't already available.
+Inside the =vowls= inspector buffer:
 
-See [[https://github.com/conao3/vowls.el#inspect-lsp-traffic][the vowls inspector documentation]] for the full controls.
-
-* Contributing
-
-Contributions are welcome. Please feel free to submit issues and pull requests.
-
-** Development Setup
-
-Use GNU Make and Emacs 26.1 or later.  Building and testing this package
-does not require vowls, Cask, or a package archive.
-
-** Running Tests
-
-#+begin_src shell
-make test
-#+end_src
-
-This byte-compiles the package and runs ERT tests against synthetic
-vowls commands.  No language server or network connection is needed.
-Run =make clean= before switching Emacs versions, then use
-=make EMACS=/path/to/emacs test= to select the executable.
+| Key | Action |
+| --- | --- |
+| =RET= | Expand or collapse JSON payload |
+| =s= | Filter message list |
+| =g= | Refresh buffer |
 
 * License
 
-This project is licensed under the GNU General Public License v3.0. See the [[https://github.com/conao3/lsp-inspector.el/blob/master/LICENSE][LICENSE]] file for details.
-
-* Author
-
-Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Licensed under the GNU General Public License v3.0. See [[file:LICENSE][LICENSE]].
